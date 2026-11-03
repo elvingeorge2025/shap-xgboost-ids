@@ -208,7 +208,6 @@ Built as part of the **MSc Cybersecurity** programme, module *AI/ML in Cybersecu
 ## 👤 Author
 
 **Elvin George**
-MSc Cybersecurity, National College of Ireland
 [LinkedIn](#) · [GitHub](#)
 
 ---
