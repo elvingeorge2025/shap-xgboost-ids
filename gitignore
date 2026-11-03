@@ -1,0 +1,19 @@
+# Datasets (too large / not yours to redistribute)
+dataset/
+*.csv
+!outputs/model_comparison_metrics.csv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
