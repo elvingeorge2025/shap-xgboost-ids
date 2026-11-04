@@ -1,6 +1,6 @@
 # 🛡️ Bridging the Explainability Gap: A SHAP-Enhanced XGBoost Intrusion Detection System
 
-> Explainable network intrusion detection on CIC-IDS2017 — pairing a high-performance XGBoost classifier with SHAP attributions and a custom-built **SOC Analyst Explainability Engine** that turns raw feature attributions into plain-language, risk-ranked security alerts.
+> Explainable network intrusion detection on CIC-IDS2017 — pairing an XGBoost classifier with SHAP attributions and a custom-built **SOC Analyst Explainability Engine** that maps raw feature attributions to plain-language, risk-ranked security alerts.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![XGBoost](https://img.shields.io/badge/Model-XGBoost-brightgreen)
@@ -14,17 +14,17 @@
 
 Signature-based intrusion detection systems can't catch zero-day attacks, and the machine learning models that *can* are black boxes — a SOC analyst gets a label and a confidence score, with no explanation of *why* a flow was flagged or *what kind* of attack it might be.
 
-This project closes that gap in three layers:
+This project works on that gap in three layers:
 
 1. **Detection** — an XGBoost binary classifier trained on CIC-IDS2017, benchmarked against a Random Forest baseline.
 2. **Explanation** — SHAP (TreeExplainer) attributions, evaluated globally and per-prediction, plus three quantitative interpretability metrics (consistency, sparsity, fidelity).
-3. **Translation** — a custom **SOC Analyst Explainability Engine** that maps SHAP output across 26 CIC-IDS2017 feature families into domain-specific attack narratives, infers the likely attack type across 5 attack families, scores risk, and generates a structured, analyst-ready alert report — no SHAP-plot-reading required.
+3. **Translation** — a custom **SOC Analyst Explainability Engine** that maps SHAP output across 26 CIC-IDS2017 feature families into domain-specific attack narratives, infers the likely attack type across 5 attack families, scores risk, and generates a structured, analyst-ready alert report.
 
 Built as part of the MSc Cybersecurity programme at the National College of Ireland.
 
 ---
 
-## 🏆 Key Results
+## 📈 Key Results
 
 | Metric | XGBoost | Random Forest |
 |---|---|---|
@@ -45,9 +45,9 @@ Built as part of the MSc Cybersecurity programme at the National College of Irel
 
 ---
 
-## ✨ What makes this project different
+## SOC Analyst Explainability Engine
 
-Most SHAP + IDS projects stop at a summary plot and a waterfall chart — useful for a data scientist, meaningless to a tier-1 SOC analyst under time pressure. The **SOC Analyst Explainability Engine** is the core contribution here:
+A SHAP summary plot or waterfall chart is useful if you already know what you're looking at — but it still takes some SHAP and security background to interpret. The **SOC Analyst Explainability Engine** is this project's attempt to narrow that gap by converting attributions into something closer to a usable alert:
 
 - **Feature Narrative Library** — 26 curated feature-family entries translate raw CIC-IDS2017 column names (e.g. `Init_Win_bytes_forward`, `Bwd Packet Length Std`) into attack-relevant, human-readable explanations.
 - **Attack Type Inference** — pattern-matches top SHAP features against five attack signatures (DDoS/Volumetric Flood, Port Scan/Recon, Brute Force, Botnet/C2 Beacon, Protocol/Handshake Exploitation) to produce a weighted attack hypothesis.
@@ -199,9 +199,9 @@ jupyter notebook notebooks/ml.ipynb
 
 Built as part of the **MSc Cybersecurity** programme, module *AI/ML in Cybersecurity*, **National College of Ireland** (2025–26).
 
-**Hypotheses tested:**
-- **H1** — XGBoost F1-score is on par with state-of-the-art CIC-IDS2017 results → **confirmed** (0.9985 F1, 0.9996 recall)
-- **H2** — SHAP global explanations align with security domain knowledge and are consistent across similar attack samples → **partially confirmed** (domain-aligned top features; moderate 0.48 consistency score)
+**What this project set out to test:**
+- Whether XGBoost's detection performance on CIC-IDS2017 is comparable to other published results — the F1 (0.9985) and recall (0.9996) above are in line with that.
+- Whether SHAP's global feature attributions align with known security indicators and stay consistent across similar attack samples — the top features do line up with known attack signatures, but the measured consistency score (0.48) shows attribution isn't fully stable sample-to-sample, which is part of the motivation for the SOC Engine above.
 
 ---
 
