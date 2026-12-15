@@ -139,7 +139,7 @@ SOC Analyst Explainability Engine  →  narrative mapping, attack inference, ris
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/<your-username>/<repo-name>.git
+git clone https://github.com/elvingeorge2025/shap-xgboost-ids.git
 cd <repo-name>
 
 # 2. Create a virtual environment
@@ -208,7 +208,7 @@ Built as part of the **MSc Cybersecurity** programme, module *AI/ML in Cybersecu
 ## 👤 Author
 
 **Elvin George**
-[LinkedIn](https://www.linkedin.com/in/elvin-george-a21aa5256/) 
+[LinkedIn](https://www.linkedin.com/in/georgelvin/) 
 
 ---
 
