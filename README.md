@@ -153,7 +153,7 @@ pip install -r requirements.txt
 #    https://www.unb.ca/cic/datasets/ids-2017.html
 
 # 5. Launch the notebook
-jupyter notebook notebooks/ml.ipynb
+jupyter notebook ml.ipynb
 ```
 
 ---
