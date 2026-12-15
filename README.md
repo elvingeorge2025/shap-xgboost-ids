@@ -140,7 +140,7 @@ SOC Analyst Explainability Engine  →  narrative mapping, attack inference, ris
 ```bash
 # 1. Clone the repo
 git clone https://github.com/elvingeorge2025/shap-xgboost-ids.git
-cd <repo-name>
+cd shap-xgboost-ids
 
 # 2. Create a virtual environment
 python -m venv venv
